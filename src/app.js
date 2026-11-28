@@ -182,7 +182,7 @@
     renderPreview();
     printBody.innerHTML = mdPreview.innerHTML;
     const baseName = (window.__currentFilename__ || 'document').replace(/\.[^.]+$/, '');
-    printFilename.textContent = baseName;
+    printFilename.textContent = window.__currentFilename__ || 'document';
     const prevTitle = document.title;
     // Browsers use document.title as the suggested PDF filename.
     document.title = baseName;

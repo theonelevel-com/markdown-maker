@@ -568,5 +568,6 @@ body.light .footer a { color: #6c63ff; }
   }
   .print-footer a { color: #6c63ff; text-decoration: none; }
   .print-footer a.print-kofi { text-decoration: underline; }
+  .print-kofi-line { margin-top: 3pt; }
   .print-footer .sep { opacity: 0.4; margin: 0 6px; }
 }
