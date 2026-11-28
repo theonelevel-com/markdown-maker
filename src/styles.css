@@ -364,7 +364,7 @@ body.light .icon-sun  { display: none; }
   color: #fff;
 }
 .spacer { flex: 1; }
-#btn-copy, #btn-download {
+#btn-copy, #btn-download, #btn-pdf {
   background: var(--bg2);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -376,7 +376,7 @@ body.light .icon-sun  { display: none; }
   font-family: inherit;
   transition: all 0.12s;
 }
-#btn-copy:hover, #btn-download:hover {
+#btn-copy:hover, #btn-download:hover, #btn-pdf:hover {
   border-color: var(--brand);
   color: var(--brand);
 }
@@ -515,4 +515,58 @@ body.light .footer a { color: #6c63ff; }
 @media (max-width: 680px) {
   #output-area[data-view="split"] { flex-direction: column; }
   #output-area[data-view="read"] #md-preview { padding: 20px 16px 32px; font-size: 1rem; }
+}
+
+/* ── PDF export (print) ──────────────────────────────────────────────────── */
+#print-doc { display: none; }
+
+@media print {
+  @page { margin: 18mm 16mm; }
+  html, body { background: #fff !important; color: #1a1a1a !important; }
+  body > *:not(#print-doc) { display: none !important; }
+  #print-doc {
+    display: block;
+    font-family: 'Quicksand', -apple-system, 'Segoe UI', sans-serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+  }
+  .print-header {
+    border-bottom: 2px solid #6c63ff;
+    padding-bottom: 8pt;
+    margin-bottom: 16pt;
+  }
+  .print-title { font-size: 18pt; font-weight: 700; color: #1a1a1a; }
+  .print-tagline { font-size: 10pt; color: #6c63ff; margin-top: 2pt; }
+  #print-body h1, #print-body h2, #print-body h3 { break-after: avoid; color: #1a1a1a; }
+  #print-body pre, #print-body table, #print-body img, #print-body blockquote { break-inside: avoid; }
+  #print-body img { max-width: 100%; }
+  #print-body p, #print-body ul, #print-body ol, #print-body pre,
+  #print-body table, #print-body blockquote { margin: 0 0 8pt; }
+  #print-body h1, #print-body h2, #print-body h3, #print-body h4 { margin: 14pt 0 6pt; }
+  #print-body h1:first-child { margin-top: 0; }
+  #print-body ul, #print-body ol { padding-left: 18pt; }
+  #print-body ul { list-style: disc; }
+  #print-body ol { list-style: decimal; }
+  #print-body li { margin: 2pt 0; }
+  #print-body a { color: #6c63ff; }
+  #print-body pre, #print-body code {
+    background: #f4f4f7; color: #1a1a1a;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 9.5pt;
+  }
+  #print-body pre { padding: 8pt; border-radius: 4pt; white-space: pre-wrap; word-break: break-word; }
+  #print-body table { border-collapse: collapse; }
+  #print-body th, #print-body td { border: 1px solid #ccc; padding: 4pt 6pt; }
+  #print-body blockquote { border-left: 3px solid #6c63ff; margin-left: 0; padding-left: 10pt; color: #444; }
+  .print-footer {
+    margin-top: 24pt;
+    padding-top: 8pt;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    font-size: 9pt;
+    color: #777;
+    break-inside: avoid;
+  }
+  .print-footer a { color: #6c63ff; text-decoration: none; }
+  .print-footer .sep { opacity: 0.4; margin: 0 6px; }
 }

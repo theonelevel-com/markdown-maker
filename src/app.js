@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.5.0';
+  const APP_VERSION = '0.6.1';
 
   // ── DOM refs ──────────────────────────────────────────────────────────────
   const dropZone    = document.getElementById('drop-zone');
@@ -16,6 +16,8 @@
   const mdPreview   = document.getElementById('md-preview');
   const btnCopy     = document.getElementById('btn-copy');
   const btnDownload = document.getElementById('btn-download');
+  const btnPdf      = document.getElementById('btn-pdf');
+  const printBody   = document.getElementById('print-body');
   const btnMd       = document.getElementById('btn-view-md');
   const btnPreview  = document.getElementById('btn-view-preview');
   const btnSplit    = document.getElementById('btn-view-split');
@@ -35,6 +37,7 @@
 
   // ── Init ──────────────────────────────────────────────────────────────────
   footerVer.textContent = `v${APP_VERSION}`;
+  document.getElementById('print-version').textContent = `Markdown Maker v${APP_VERSION}`;
   if (dlBtn && !location.protocol.startsWith('http')) dlBtn.style.display = 'none';
   if (window.__KOFI_CUP_B64__) {
     kofiCup.src = `data:image/png;base64,${window.__KOFI_CUP_B64__}`;
@@ -168,6 +171,25 @@
     a.download = (window.__currentFilename__ || 'document').replace(/\.[^.]+$/, '') + '.md';
     a.click();
     URL.revokeObjectURL(url);
+  });
+
+  // PDF: render the preview into a print-only page (title, content, footer)
+  // and open the browser's print dialog, where "Save as PDF" keeps text
+  // selectable and links clickable. No library, no network.
+  btnPdf.addEventListener('click', () => {
+    if (!mdEditor.value) return;
+    renderPreview();
+    printBody.innerHTML = mdPreview.innerHTML;
+    const prevTitle = document.title;
+    // Browsers use document.title as the suggested PDF filename.
+    document.title = (window.__currentFilename__ || 'document').replace(/\.[^.]+$/, '');
+    const restore = () => {
+      document.title = prevTitle;
+      printBody.innerHTML = '';
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    window.print();
   });
 
   mdEditor.addEventListener('input', renderPreview);

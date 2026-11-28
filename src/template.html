@@ -88,6 +88,7 @@
     <div class="spacer"></div>
     <button id="btn-copy">Copy</button>
     <button id="btn-download">↓ .md</button>
+    <button id="btn-pdf" title="Save as PDF via your browser's print dialog">↓ .pdf</button>
   </div>
 
   <!-- Output -->
@@ -114,6 +115,24 @@
     </div>
   </footer>
 
+</div>
+
+<!-- Print-only document (used for PDF export) -->
+<div id="print-doc" aria-hidden="true">
+  <header class="print-header">
+    <div class="print-title">The One Level Markdown Maker</div>
+    <div class="print-tagline">Cleaner context, cheaper AI.</div>
+  </header>
+  <main id="print-body"></main>
+  <footer class="print-footer">
+    by <a href="https://theonelevel.com">theonelevel.com</a>
+    <span class="sep">|</span>
+    <a id="print-version" href="https://github.com/theonelevel-com/markdown-maker"></a>
+    <span class="sep">|</span>
+    <a href="https://markdown-maker.theonelevel.com">markdown-maker.theonelevel.com</a>
+    <span class="sep">|</span>
+    <a href="https://ko-fi.com/theonelevel_com">Buy me a coffee</a>
+  </footer>
 </div>
 
 <!-- Info modal -->
