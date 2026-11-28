@@ -536,8 +536,7 @@ body.light .footer a { color: #6c63ff; }
     padding-bottom: 8pt;
     margin-bottom: 16pt;
   }
-  .print-title { font-size: 18pt; font-weight: 700; color: #1a1a1a; }
-  .print-tagline { font-size: 10pt; color: #6c63ff; margin-top: 2pt; }
+  .print-title { font-size: 16pt; font-weight: 700; color: #1a1a1a; word-break: break-word; }
   #print-body h1, #print-body h2, #print-body h3 { break-after: avoid; color: #1a1a1a; }
   #print-body pre, #print-body table, #print-body img, #print-body blockquote { break-inside: avoid; }
   #print-body img { max-width: 100%; }
@@ -568,5 +567,6 @@ body.light .footer a { color: #6c63ff; }
     break-inside: avoid;
   }
   .print-footer a { color: #6c63ff; text-decoration: none; }
+  .print-footer a.print-kofi { text-decoration: underline; }
   .print-footer .sep { opacity: 0.4; margin: 0 6px; }
 }

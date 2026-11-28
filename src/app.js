@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.6.1';
+  const APP_VERSION = '0.5.2';
 
   // ── DOM refs ──────────────────────────────────────────────────────────────
   const dropZone    = document.getElementById('drop-zone');
@@ -18,6 +18,7 @@
   const btnDownload = document.getElementById('btn-download');
   const btnPdf      = document.getElementById('btn-pdf');
   const printBody   = document.getElementById('print-body');
+  const printFilename = document.getElementById('print-filename');
   const btnMd       = document.getElementById('btn-view-md');
   const btnPreview  = document.getElementById('btn-view-preview');
   const btnSplit    = document.getElementById('btn-view-split');
@@ -180,9 +181,11 @@
     if (!mdEditor.value) return;
     renderPreview();
     printBody.innerHTML = mdPreview.innerHTML;
+    const baseName = (window.__currentFilename__ || 'document').replace(/\.[^.]+$/, '');
+    printFilename.textContent = baseName;
     const prevTitle = document.title;
     // Browsers use document.title as the suggested PDF filename.
-    document.title = (window.__currentFilename__ || 'document').replace(/\.[^.]+$/, '');
+    document.title = baseName;
     const restore = () => {
       document.title = prevTitle;
       printBody.innerHTML = '';
