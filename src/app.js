@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const APP_VERSION = '0.5.2';
+  const APP_VERSION = '0.6.0';
 
   // ── DOM refs ──────────────────────────────────────────────────────────────
   const dropZone    = document.getElementById('drop-zone');
@@ -86,6 +86,17 @@
     const file = e.dataTransfer.files[0];
     if (file) handleFile(file);
   });
+  // ── Opened from the OS (installed app as .md handler) ───────────────────────
+  // Chrome/Edge pass files via launchQueue when the installed app is chosen to
+  // open a .md/.txt file (manifest file_handlers). Same path as a dropped file.
+  if ('launchQueue' in window) {
+    window.launchQueue.setConsumer(async params => {
+      if (!params.files || !params.files.length) return;
+      const file = await params.files[0].getFile();
+      handleFile(file);
+    });
+  }
+
   browseBtn.addEventListener('click', () => fileInput.click());
   fileInput.addEventListener('change', () => {
     if (fileInput.files[0]) handleFile(fileInput.files[0]);
